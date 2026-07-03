@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Animal Classifier</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@1.7.4"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@teachablemachine/image@0.8/dist/teachablemachine-image.min.js"></script>
+</head>
+<body>
+  <div class="container">
+    <h1>Animal Classifier 🐾</h1>
+
+    <div class="controls">
+      <button onclick="init()">Start Camera</button>
+      <input type="file" id="upload" accept="image/*" onchange="handleUpload(event)">
+    </div>
+
+    <div id="webcam-container"></div>
+    <img id="preview" />
+
+    <div id="classification-result"></div>
+    <div id="label-container"></div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
+

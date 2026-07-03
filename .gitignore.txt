@@ -1,0 +1,37 @@
+# Ignore system and editor files
+.vscode/
+.AndroidStudio*/
+.VirtualBox/
+.gradle/
+.copilot/
+*.lock
+*.log
+
+# Ignore Windows system folders
+AppData/
+Application Data/
+Cookies/
+Documents/My Music/
+Documents/My Pictures/
+Documents/My Videos/
+Local Settings/
+My Documents/
+NetHood/
+PrintHood/
+Recent/
+SendTo/
+Start Menu/
+Templates/
+
+# Python cache
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# Node.js
+node_modules/
+
+# OS junk
+Thumbs.db
+.DS_Store

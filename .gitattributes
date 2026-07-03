@@ -1,0 +1,12 @@
+# Normalize line endings automatically
+* text=auto
+
+# Enforce LF for code files
+*.py     text eol=lf
+*.js     text eol=lf
+*.css    text eol=lf
+*.html   text eol=lf
+
+# Enforce CRLF for Windows scripts
+*.bat    text eol=crlf
+*.cmd    text eol=crlf
