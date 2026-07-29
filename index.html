@@ -1,29 +1,125 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <title>Animal Classifier</title>
-  <link rel="stylesheet" href="style.css">
-  <script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@1.7.4"></script>
-  <script src="https://cdn.jsdelivr.net/npm/@teachablemachine/image@0.8/dist/teachablemachine-image.min.js"></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Field ID — Animal Classifier</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@1.7.4"></script>
+<script src="https://cdn.jsdelivr.net/npm/@teachablemachine/image@0.8/dist/teachablemachine-image.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@tensorflow-models/mobilenet@1.0.0/dist/mobilenet.min.js"></script>
 </head>
 <body>
-  <div class="container">
-    <h1>Animal Classifier 🐾</h1>
 
-    <div class="controls">
-      <button onclick="init()">Start Camera</button>
-      <input type="file" id="upload" accept="image/*" onchange="handleUpload(event)">
+<div class="wrap">
+
+  <header class="masthead">
+    <p class="eyebrow">Field Notebook · Specimen ID System 03</p>
+    <h1>Animal Classifier</h1>
+    <p class="lede">Point a camera or drop in a photograph. The model reads the specimen and logs its best guess, live, in your browser.</p>
+  </header>
+
+  <main class="grid">
+
+    <!-- SPECIMEN INPUT -->
+    <section class="card" aria-labelledby="input-title">
+      <h2 id="input-title"><span class="tag">01</span> Specimen Input</h2>
+
+      <div id="viewfinder" class="viewfinder">
+        <span class="corner tl"></span>
+        <span class="corner tr"></span>
+        <span class="corner bl"></span>
+        <span class="corner br"></span>
+        <div id="webcam-container"></div>
+        <img id="preview" alt="Uploaded specimen preview">
+        <p id="viewfinder-hint" class="viewfinder-hint">No specimen loaded yet</p>
+      </div>
+
+      <div class="controls">
+        <button id="start-btn" class="btn btn-primary" onclick="init()">Start Camera</button>
+        <label class="btn btn-ghost file-btn">
+          Upload Photo
+          <input type="file" id="upload" accept="image/*" onchange="handleUpload(event)">
+        </label>
+      </div>
+
+      <div id="drop-zone" class="drop-zone">
+        <span>or drag a photo in here</span>
+      </div>
+    </section>
+
+    <!-- FIELD ANALYSIS -->
+    <section class="card" aria-labelledby="analysis-title">
+      <h2 id="analysis-title"><span class="tag">02</span> Field Analysis</h2>
+
+      <div id="classification-result" class="stamp">Awaiting specimen…</div>
+
+      <div id="label-container" class="bars"></div>
+
+      <ul class="legend">
+        <li><span class="dot terrestrial"></span> Terrestrial</li>
+        <li><span class="dot aerial"></span> Aerial</li>
+        <li><span class="dot aquatic"></span> Aquatic</li>
+      </ul>
+
+      <div id="species-info" class="species-info" hidden>
+        <p id="species-eyebrow" class="species-eyebrow">Identified as</p>
+        <h3 id="species-name"></h3>
+        <p id="species-desc"></p>
+        <a id="species-link" href="#" target="_blank" rel="noopener">Read more on Wikipedia →</a>
+      </div>
+
+      <details id="field-guide-match" class="field-guide-dropdown match" hidden>
+        <summary><span class="fg-eyebrow">From your field guide:</span> <span id="field-guide-name"></span> <span class="chev">▾</span></summary>
+        <p id="field-guide-notes"></p>
+      </details>
+    </section>
+
+  </main>
+
+  <!-- RETRAIN -->
+  <details class="retrain">
+    <summary><span class="tag">03</span> Add to the Field Guide <span class="chev">＋</span></summary>
+    <div class="retrain-body">
+      <p class="hint">Add reference photos (upload or drag them in), give them a label, and jot down anything you've learned about it. Train, and the app will recognize that label next time — and remember your notes, even after you close the tab.</p>
+
+      <div id="training-controls" class="controls">
+        <label class="btn btn-ghost file-btn">
+          Choose Reference Photos
+          <input type="file" id="train-upload" accept="image/*" multiple>
+        </label>
+        <input type="text" id="train-label" placeholder="Label, e.g. red fox">
+      </div>
+
+      <div id="train-drop-zone" class="drop-zone">
+        <span>or drag reference photos in here</span>
+      </div>
+
+      <textarea id="train-notes" class="notes-input" placeholder="What have you learned about this specimen? (habitat, behavior, where you spotted it…)" rows="3"></textarea>
+
+      <div class="controls">
+        <button class="btn btn-primary" onclick="trainModel()">Train</button>
+      </div>
+
+      <pre id="training-status" class="training-status">Idle.</pre>
+
+      <details class="field-guide-dropdown">
+        <summary>Saved Entries <span id="field-guide-count" class="count-badge">0</span> <span class="chev">▾</span></summary>
+        <ul id="field-guide-list" class="field-guide-list"></ul>
+      </details>
     </div>
+  </details>
 
-    <div id="webcam-container"></div>
-    <img id="preview" />
+  <footer class="foot">
+    Runs entirely client-side via TensorFlow.js — no photo ever leaves your browser.
+  </footer>
 
-    <div id="classification-result"></div>
-    <div id="label-container"></div>
-  </div>
+</div>
 
-  <script src="script.js"></script>
+<script src="script.js"></script>
 </body>
 </html>
+
 
